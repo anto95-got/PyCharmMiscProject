@@ -1,0 +1,11 @@
+AJANA Ember Duel - Conditions d'utilisation
+
+En installant ce logiciel, vous acceptez les conditions suivantes:
+
+1. Ce logiciel est fourni "tel quel", sans garantie.
+2. Vous utilisez AJANA Ember Duel a vos propres risques.
+3. Les ressources integrees restent soumises aux droits de leurs auteurs.
+4. Toute redistribution doit conserver les mentions de credits applicables.
+5. L'utilisateur est responsable du respect des lois locales.
+
+Si vous n'acceptez pas ces conditions, annulez l'installation.

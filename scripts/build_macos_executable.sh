@@ -64,7 +64,7 @@ else
   echo "Info: logo source non trouve ($ICON_SOURCE). Build sans icone custom."
 fi
 
-if ! rm -rf "$ACTUAL_WORK_DIR" "$ACTUAL_DIST_DIR"; then
+if ! rm -rf "$ACTUAL_WORK_DIR" "$ACTUAL_DIST_DIR" 2>/dev/null; then
   ALT_WORK_DIR="$FALLBACK_ROOT/build"
   ALT_DIST_DIR="$FALLBACK_ROOT/dist"
   echo "Info: nettoyage impossible sur les dossiers demandes, fallback force."
@@ -72,7 +72,7 @@ if ! rm -rf "$ACTUAL_WORK_DIR" "$ACTUAL_DIST_DIR"; then
   echo "DIST fallback: $ALT_DIST_DIR"
   ACTUAL_WORK_DIR="$ALT_WORK_DIR"
   ACTUAL_DIST_DIR="$ALT_DIST_DIR"
-  if ! rm -rf "$ACTUAL_WORK_DIR" "$ACTUAL_DIST_DIR"; then
+  if ! rm -rf "$ACTUAL_WORK_DIR" "$ACTUAL_DIST_DIR" 2>/dev/null; then
     echo "Erreur: impossible de nettoyer les dossiers de build."
     echo "WORK=$ACTUAL_WORK_DIR"
     echo "DIST=$ACTUAL_DIST_DIR"

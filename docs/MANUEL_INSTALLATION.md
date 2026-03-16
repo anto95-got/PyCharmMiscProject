@@ -177,6 +177,26 @@ En mode executable Windows, la base SQLite est stockee ici:
 
 `%USERPROFILE%\AppData\Local\AJANA_Ember_Duel\ajana_ember_duel.db`
 
+### 6.4 Setup Windows (assistant complet)
+
+Installateur type wizard (style jeu PC):
+
+- ecran d'accueil
+- licence
+- choix dossier
+- creation raccourci Bureau
+- desinstallation propre
+
+Depuis la racine du projet (sur Windows):
+
+```bat
+scripts\build_windows_setup.bat
+```
+
+Output:
+
+- `dist\installer\AJANAEmberDuel-Setup-<version>.exe`
+
 ## 7. Build Windows automatique via GitHub Actions
 
 Workflow fourni:
@@ -188,7 +208,8 @@ Utilisation:
 1. Push sur GitHub
 2. Ouvrir l'onglet **Actions**
 3. Lancer **Build Windows EXE** (ou attendre le build auto)
-4. Telecharger l'artifact `AJANAEmberDuel-windows`
+4. Telecharger l'artifact `AJANAEmberDuel-windows-setup`
+5. Distribuer le fichier `AJANAEmberDuel-Setup-<version>.exe`
 
 ## 8. Structure d'assets attendue
 
@@ -215,6 +236,10 @@ Guide logo:
   - verifier que les assets sont presents dans `dist/AJANAEmberDuel/_internal/assets/`.
 - Erreur Python/Pygame:
   - verifier la version de Python `3.11`.
+- Le setup Windows ne se genere pas:
+  - verifier que Inno Setup 6 est installe
+  - verifier la presence de `ISCC.exe`
+  - commande: `scripts\build_windows_setup.bat`
 - Le jeu ne sauvegarde pas:
   - verifier les droits d'ecriture sur `~/Library/Application Support/AJANA_Ember_Duel/`.
   - sous Windows: verifier les droits sur `%USERPROFILE%\AppData\Local\AJANA_Ember_Duel\`.

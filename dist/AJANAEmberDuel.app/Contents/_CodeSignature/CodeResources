@@ -4,6 +4,18 @@
 <dict>
 	<key>files</key>
 	<dict>
+		<key>Resources/assets/branding/.gitkeep</key>
+		<data>
+		rcg7GeeTSRscbqD9i0bNnzLlkvw=
+		</data>
+		<key>Resources/assets/branding/logo.icns</key>
+		<data>
+		oZgVyuQwPoj1xEXzCjFHQ87VI6k=
+		</data>
+		<key>Resources/assets/branding/logo.png</key>
+		<data>
+		1ysULE4rNSGDgc3ev5rwxptvtJ0=
+		</data>
 		<key>Resources/assets/sprites/character/base_body.png</key>
 		<data>
 		8wxDcn4KkO5qQZr2oFGYrOW0b6M=
@@ -98,11 +110,11 @@
 		</data>
 		<key>Resources/base_library.zip</key>
 		<data>
-		OyBl2qEYwIG+bEEd/L4VNOMUM+8=
+		U2odpyzFJ0q61aTIferPp7D92yo=
 		</data>
-		<key>Resources/icon-windowed.icns</key>
+		<key>Resources/logo.icns</key>
 		<data>
-		eEHOuYpZLB0vKGVIWGZOh5rH8+o=
+		oZgVyuQwPoj1xEXzCjFHQ87VI6k=
 		</data>
 		<key>Resources/pygame/freesansbold.ttf</key>
 		<data>
@@ -1240,6 +1252,27 @@
 			<key>symlink</key>
 			<string>../Frameworks/Python.framework</string>
 		</dict>
+		<key>Resources/assets/branding/.gitkeep</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AbpHGcgLb+kRsJGnwFEktk7uzpZOCcBY74+YBdrKVGs=
+			</data>
+		</dict>
+		<key>Resources/assets/branding/logo.icns</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			23CQ2OFYOhfsdUL7te9hz1s8vQjgyaGNyc9yKaZ2mRs=
+			</data>
+		</dict>
+		<key>Resources/assets/branding/logo.png</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			sdmoCKo0HrNJimsZY55YjukAM9NqfeAQxgze0st/3gg=
+			</data>
+		</dict>
 		<key>Resources/assets/sprites/character/base_body.png</key>
 		<dict>
 			<key>hash2</key>
@@ -1405,14 +1438,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			EDxEf0Y4DnZLQGcm91TUxRi01L49+GtBvatAqexzJiw=
-			</data>
-		</dict>
-		<key>Resources/icon-windowed.icns</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			uQo7VuWRab4Phv4EEGmfQsyqFqDIXZgO8OtgaAMvCzY=
+			Y7fsZYgWF/+7gl/AqfljPlLTElbrOFGmitGCaBlfcuQ=
 			</data>
 		</dict>
 		<key>Resources/libFLAC.8.dylib</key>
@@ -1574,6 +1600,13 @@
 		<dict>
 			<key>symlink</key>
 			<string>pygame/.dylibs/libz.1.2.11.zlib-ng.dylib</string>
+		</dict>
+		<key>Resources/logo.icns</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			23CQ2OFYOhfsdUL7te9hz1s8vQjgyaGNyc9yKaZ2mRs=
+			</data>
 		</dict>
 		<key>Resources/pygame/.dylibs</key>
 		<dict>
