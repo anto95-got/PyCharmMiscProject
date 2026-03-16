@@ -22,3 +22,12 @@ env/
 data/*.db
 data/*.sqlite
 data/*.sqlite3
+
+# Build artifacts
+build/
+dist/
+release_macos/
+*.pkg
+*.dmg
+*.zip
+.last_macos_build.env

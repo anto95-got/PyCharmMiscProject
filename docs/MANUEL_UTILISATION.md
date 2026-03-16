@@ -70,3 +70,14 @@ Sont enregistres:
 En mode executable macOS:
 
 `~/Library/Application Support/AJANA_Ember_Duel/ajana_ember_duel.db`
+
+## 9. Branding (logo)
+
+Pour afficher ton logo dans l'intro, le menu et les reglages:
+
+- placer le fichier `logo.png` dans `assets/branding/`
+- chemin attendu: `assets/branding/logo.png`
+
+Guide complet:
+
+- `docs/LOGO_GUIDE.md`

@@ -27,6 +27,13 @@ class Game:
         self.profile_service = profile_service
         self.match_service = match_service
         self.brightness = 50  # 0..100, 50 is neutral
+        self.logo_surface = self._load_logo()
+        self._logo_cache: dict[tuple[int, int], pygame.Surface] = {}
+        if self.logo_surface is not None:
+            try:
+                pygame.display.set_icon(self.get_logo_scaled(64, 64) or self.logo_surface)
+            except pygame.error:
+                pass
 
         self.default_p1_controls = Controls(
             up=pygame.K_z,
@@ -82,3 +89,33 @@ class Game:
         overlay = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
         overlay.fill((255, 255, 255, alpha))
         screen.blit(overlay, (0, 0))
+
+    def _load_logo(self) -> pygame.Surface | None:
+        candidates = [
+            self.project_root / "assets" / "branding" / "logo.png",
+            self.project_root / "assets" / "sprites" / "logo.png",
+            self.project_root / "assets" / "logo.png",
+        ]
+        for path in candidates:
+            if not path.exists():
+                continue
+            try:
+                return pygame.image.load(str(path)).convert_alpha()
+            except pygame.error:
+                continue
+        return None
+
+    def get_logo_scaled(self, max_width: int, max_height: int) -> pygame.Surface | None:
+        if self.logo_surface is None:
+            return None
+        key = (max_width, max_height)
+        if key in self._logo_cache:
+            return self._logo_cache[key]
+
+        width, height = self.logo_surface.get_size()
+        ratio = min(max_width / max(1, width), max_height / max(1, height))
+        ratio = max(0.05, ratio)
+        scaled_size = (max(1, int(width * ratio)), max(1, int(height * ratio)))
+        scaled = pygame.transform.smoothscale(self.logo_surface, scaled_size)
+        self._logo_cache[key] = scaled
+        return scaled

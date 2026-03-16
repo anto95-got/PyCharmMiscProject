@@ -69,9 +69,10 @@ class MainMenuState(BaseState):
     def _layout(self, screen: pygame.Surface) -> None:
         w, h = screen.get_size()
         center_x = w // 2
+        header_offset = 40 if self.game.logo_surface is not None else 0
 
-        self.one_player_btn.rect.topleft = (center_x - 190, 130)
-        self.two_player_btn.rect.topleft = (center_x + 20, 130)
+        self.one_player_btn.rect.topleft = (center_x - 190, 130 + header_offset)
+        self.two_player_btn.rect.topleft = (center_x + 20, 130 + header_offset)
         self.start_button.rect.topleft = (center_x - 180, h - 92)
         self.settings_button.rect.topleft = (center_x - 420, h - 88)
         self.quit_button.rect.topleft = (center_x + 200, h - 88)
@@ -81,7 +82,7 @@ class MainMenuState(BaseState):
         left_x = max(80, center_x - 470)
         right_x = min(w - 330, center_x + 220)
         for index, action in enumerate(rows):
-            y = 265 + index * 64
+            y = 265 + header_offset + index * 64
             self._control_rects[(1, action)] = pygame.Rect(left_x, y, 250, 46)
             self._control_rects[(2, action)] = pygame.Rect(right_x, y, 250, 46)
 
@@ -218,8 +219,18 @@ class MainMenuState(BaseState):
                 b = int(52 + 126 * t)
                 pygame.draw.line(screen, (r, g, b), (0, y), (screen.get_width(), y))
 
-        title = self.title_font.render("AJANA Ember Duel", True, (242, 248, 255))
-        screen.blit(title, title.get_rect(center=(w // 2, 62)))
+        logo_rect = self.draw_brand_logo(
+            screen,
+            max_width=min(500, w - 120),
+            max_height=88,
+            center=(w // 2, 56),
+        )
+        if logo_rect is None:
+            title = self.title_font.render("AJANA Ember Duel", True, (242, 248, 255))
+            screen.blit(title, title.get_rect(center=(w // 2, 62)))
+        else:
+            subtitle = self.text_font.render("Menu principal", True, (227, 240, 255))
+            screen.blit(subtitle, subtitle.get_rect(center=(w // 2, logo_rect.bottom + 26)))
 
         self.one_player_btn.bg_color = (76, 125, 188) if self.player_count == 1 else (26, 58, 107)
         self.two_player_btn.bg_color = (76, 125, 188) if self.player_count == 2 else (26, 58, 107)
@@ -240,7 +251,8 @@ class MainMenuState(BaseState):
             screen.blit(ready_2, (self._control_rects[(2, "action")].x, self._control_rects[(2, "action")].bottom + 14))
         else:
             note = self.small_font.render("Mode solo: joueur 2 desactive", True, (217, 231, 247))
-            screen.blit(note, (self._control_rects[(2, "up")].x, 285))
+            note_y = self._control_rects[(2, "up")].y + 20
+            screen.blit(note, (self._control_rects[(2, "up")].x, note_y))
 
         if self.player_count == 2 and not (self.p1_ready and self.p2_ready):
             self.start_button.bg_color = (45, 65, 92)
@@ -267,7 +279,7 @@ class MainMenuState(BaseState):
     ) -> None:
         title_surface = self.text_font.render(title, True, (232, 242, 255))
         x = self._control_rects[(player_index, "up")].x
-        screen.blit(title_surface, (x, 215))
+        screen.blit(title_surface, (x, self._control_rects[(player_index, "up")].y - 50))
 
         for action in ["up", "down", "left", "right", "action"]:
             rect = self._control_rects[(player_index, action)]

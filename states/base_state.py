@@ -21,3 +21,17 @@ class BaseState:
 
     def render(self, screen: pygame.Surface) -> None:
         pass
+
+    def draw_brand_logo(
+        self,
+        screen: pygame.Surface,
+        max_width: int,
+        max_height: int,
+        center: tuple[int, int],
+    ) -> pygame.Rect | None:
+        logo = self.game.get_logo_scaled(max_width, max_height)
+        if logo is None:
+            return None
+        rect = logo.get_rect(center=center)
+        screen.blit(logo, rect)
+        return rect

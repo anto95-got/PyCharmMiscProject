@@ -68,6 +68,12 @@ class IntroLoadingState(BaseState):
                 color = (int(9 + 14 * t), int(26 + 52 * t), int(46 + 98 * t))
                 pygame.draw.line(screen, color, (0, y), (width, y))
 
+        logo_rect = self.draw_brand_logo(
+            screen,
+            max_width=min(620, width - 180),
+            max_height=180,
+            center=(width // 2, height // 2 - 160),
+        )
         title = self.title_font.render("AJANA Ember Duel", True, (244, 250, 255))
         subtitle = self.subtitle_font.render("Chargement du monde...", True, (216, 232, 248))
 
@@ -75,8 +81,11 @@ class IntroLoadingState(BaseState):
         title.set_alpha(alpha)
         subtitle.set_alpha(alpha)
 
-        screen.blit(title, title.get_rect(center=(width // 2, height // 2 - 56)))
-        screen.blit(subtitle, subtitle.get_rect(center=(width // 2, height // 2 - 10)))
+        title_y = height // 2 - 56
+        if logo_rect is not None:
+            title_y = logo_rect.bottom + 28
+        screen.blit(title, title.get_rect(center=(width // 2, title_y)))
+        screen.blit(subtitle, subtitle.get_rect(center=(width // 2, title_y + 46)))
 
         self._draw_loader(screen, width, height)
         self._draw_emblem_animation(screen, width, height)

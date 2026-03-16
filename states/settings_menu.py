@@ -188,6 +188,12 @@ class SettingsMenuState(BaseState):
             color = (int(8 + 11 * t), int(23 + 49 * t), int(42 + 91 * t))
             pygame.draw.line(screen, color, (0, y), (w, y))
 
+        self.draw_brand_logo(
+            screen,
+            max_width=min(240, w // 4),
+            max_height=74,
+            center=(150, 58),
+        )
         title = self.title_font.render("Reglages", True, (242, 249, 255))
         screen.blit(title, title.get_rect(center=(w // 2, 70)))
 
